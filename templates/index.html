@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Flask + SQLite</p>
+        <h1>Keep your todos in one calm little place.</h1>
+        <p class="subtitle">
+          Add tasks, mark them done, and pick up right where you left off after a restart.
+        </p>
+      </section>
+
+      <section class="todo-panel">
+        <form id="todo-form" class="todo-form">
+          <label class="sr-only" for="todo-input">New todo</label>
+          <input
+            id="todo-input"
+            name="title"
+            type="text"
+            maxlength="200"
+            placeholder="What needs doing?"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Add Todo</button>
+        </form>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="todo-header">
+          <h2>Your list</h2>
+          <span id="todo-count" class="todo-count">0 items</span>
+        </div>
+
+        <p id="empty-state" class="empty-state">No todos yet. Add one to get started.</p>
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
